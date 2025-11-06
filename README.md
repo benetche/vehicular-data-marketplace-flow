@@ -1,4 +1,8 @@
-# File Marketplace - Guia de Instalação e Execução
+# Vehicular Data Marketplace
+
+O presente repositório é parte de meu trabalho de conclusão de curso. Sua importância é a implementação de smart contracts e testes para uma rede Blockchain local com armazenamento de dados em IPFS.
+
+##
 
 Sistema completo de marketplace de arquivos usando blockchain (Hardhat/Ethereum) e IPFS para armazenamento descentralizado, com arquitetura modular.
 
@@ -45,14 +49,8 @@ npx hardhat compile
 - **`purchaseFile.js`** - Compra um arquivo usando carteira digital
 - **`downloadFile.js`** - Baixa arquivo comprado do IPFS
 - **`listFiles.js`** - Lista todos os arquivos disponíveis (busca automática na blockchain)
-- **`listFilesFromBlockchain.js`** - Busca detalhada de arquivos diretamente na blockchain
 - **`testCompleteFlow.js`** - Teste completo automatizado (end-to-end) com relatório de gas no console
-- **`testUpload.js`** - Teste rápido de upload
 - **`setupWallets.js`** - Visualiza carteiras disponíveis e saldos
-- **`runTest.js`** - Teste rápido do sistema
-- **`initAndTest.ps1`** - Script PowerShell para inicialização completa
-- **`initAndTest.sh`** - Script Bash para inicialização completa
-- **`setContractAddress.ps1`** - Helper PowerShell para definir endereço do contrato
 - **`helpers/deployMarketplace.js`** - Helper para deploy modular (usado em scripts e testes)
 
 ### 🧪 Testes (test/)
@@ -128,12 +126,6 @@ npx hardhat run scripts/listFiles.js --network localhost
 ```
 
 **✨ Funcionalidade:** O script busca automaticamente na blockchain através de eventos. Não precisa definir `CONTRACT_ADDRESS`!
-
-**Alternativa com mais detalhes:**
-
-```bash
-npx hardhat run scripts/listFilesFromBlockchain.js --network localhost
-```
 
 ### 6. Comprar um arquivo
 
@@ -264,9 +256,6 @@ npx hardhat clean
 
 # Verificar carteiras
 npx hardhat run scripts/setupWallets.js
-
-# Teste rápido
-npx hardhat run scripts/runTest.js --network localhost
 ```
 
 ## 📁 Estrutura de Arquivos Gerados

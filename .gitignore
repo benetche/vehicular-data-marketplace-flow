@@ -5,7 +5,7 @@ typechain-types/
 .env
 coverage/
 coverage.json
-uploads/
 downloads/
 test-files/
 *.log
+reports/
