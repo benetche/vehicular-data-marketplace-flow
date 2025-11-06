@@ -1,0 +1,11 @@
+Este é um arquivo de exemplo para testar o sistema de marketplace de arquivos.
+Você pode usar este arquivo para testar o upload, compra e download de arquivos.
+
+O sistema funciona da seguinte forma:
+1. Uploader faz upload do arquivo para IPFS
+2. O hash IPFS é registrado na blockchain
+3. Buyer compra o arquivo com ETH
+4. Buyer pode baixar o arquivo usando o hash IPFS
+
+Sistema desenvolvido com Hardhat e IPFS!
+

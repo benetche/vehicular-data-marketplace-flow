@@ -1,0 +1,11 @@
+node_modules/
+cache/
+artifacts/
+typechain-types/
+.env
+coverage/
+coverage.json
+uploads/
+downloads/
+test-files/
+*.log
