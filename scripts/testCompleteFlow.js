@@ -30,12 +30,12 @@ async function main() {
       process.exit(1);
     }
   }
-  console.log("🚀 === TESTE COMPLETO DO FLUXO DE MARKETPLACE ===\n");
+  console.log("=== TESTE COMPLETO DO FLUXO DE MARKETPLACE ===\n");
 
   // ============================================
   // 1. CONFIGURAÇÃO INICIAL
   // ============================================
-  console.log("📋 1. Configurando carteiras...");
+  console.log("1. Configurando carteiras...");
   const accounts = await ethers.getSigners();
   const uploader = accounts[0];
   const buyer = accounts[1];
@@ -52,13 +52,13 @@ async function main() {
   const feeData = await ethers.provider.getFeeData();
   const gasPrice = feeData.gasPrice || 0n;
   console.log(
-    `   💰 Gas Price: ${ethers.formatUnits(gasPrice, "gwei")} Gwei\n`
+    `   Gas Price: ${ethers.formatUnits(gasPrice, "gwei")} Gwei\n`
   );
 
   // ============================================
   // 2. IMPLANTAR CONTRATOS MODULARES
   // ============================================
-  console.log("📦 2. Implantando contratos modulares...");
+  console.log("2. Implantando contratos modulares...");
   const deployStartBalance = await ethers.provider.getBalance(uploader.address);
 
   // Usar helper para deploy modular
@@ -75,10 +75,10 @@ async function main() {
   const deployEndBalance = await ethers.provider.getBalance(uploader.address);
   const deployCost = deployStartBalance - deployEndBalance;
 
-  console.log(`   ✅ Marketplace implantado em: ${contractAddress}`);
-  console.log(`   📁 FileRegistry: ${contracts.addresses.fileRegistry}`);
-  console.log(`   🛒 PurchaseManager: ${contracts.addresses.purchaseManager}`);
-  console.log(`   💰 PaymentHandler: ${contracts.addresses.paymentHandler}`);
+  console.log(`   Marketplace implantado em: ${contractAddress}`);
+  console.log(`   FileRegistry: ${contracts.addresses.fileRegistry}`);
+  console.log(`   PurchaseManager: ${contracts.addresses.purchaseManager}`);
+  console.log(`   PaymentHandler: ${contracts.addresses.paymentHandler}`);
 
   // Registrar informações de gas do deploy
   const deployGasPrice =
@@ -100,7 +100,7 @@ async function main() {
   // ============================================
   // 3. CONECTAR AO IPFS
   // ============================================
-  console.log("🌐 3. Conectando ao IPFS local...");
+  console.log("3. Conectando ao IPFS local...");
   let ipfs;
   try {
     ipfs = create({
@@ -109,17 +109,17 @@ async function main() {
       protocol: "http",
     });
     const version = await ipfs.version();
-    console.log(`   ✅ IPFS conectado! Versão: ${version.version}\n`);
+    console.log(`   IPFS conectado! Versao: ${version.version}\n`);
   } catch (error) {
-    console.error("   ❌ Erro ao conectar ao IPFS:", error.message);
-    console.error("   ⚠️  Certifique-se de que o IPFS Desktop está rodando!\n");
+    console.error("   Erro ao conectar ao IPFS:", error.message);
+    console.error("   Certifique-se de que o IPFS Desktop esta rodando!\n");
     process.exit(1);
   }
 
   // ============================================
   // 4. CRIAR E FAZER UPLOAD DE ARQUIVO DE TESTE
   // ============================================
-  console.log("📤 4. Criando e fazendo upload de arquivo de teste...");
+  console.log("4. Criando e fazendo upload de arquivo de teste...");
 
   // Criar arquivo de teste
   const testContent =
@@ -145,7 +145,7 @@ async function main() {
     content: fileBuffer,
   });
   const ipfsHash = ipfsResult.cid.toString();
-  console.log(`   ✅ Arquivo enviado para IPFS! Hash: ${ipfsHash}`);
+  console.log(`   Arquivo enviado para IPFS! Hash: ${ipfsHash}`);
 
   // Registrar na blockchain
   const price = ethers.parseEther("0.05"); // 0.05 ETH
@@ -172,7 +172,7 @@ async function main() {
   if (uploadEvent) {
     const parsed = fileMarketplace.interface.parseLog(uploadEvent);
     fileId = parsed.args.fileId;
-    console.log(`   ✅ Arquivo registrado na blockchain! File ID: ${fileId}`);
+    console.log(`   Arquivo registrado na blockchain! File ID: ${fileId}`);
 
     // Registrar informações de gas do upload
     const uploadGasPrice =
@@ -191,14 +191,14 @@ async function main() {
     console.log(`   Gas usado: ${uploadReceipt.gasUsed.toString()}`);
     console.log(`   Custo: ${ethers.formatEther(uploadCost)} ETH\n`);
   } else {
-    console.error("   ❌ Erro ao obter File ID do evento");
+    console.error("   Erro ao obter File ID do evento");
     process.exit(1);
   }
 
   // ============================================
   // 5. VERIFICAR ARQUIVO DISPONÍVEL
   // ============================================
-  console.log("🔍 5. Verificando arquivo disponível...");
+  console.log("5. Verificando arquivo disponivel...");
   const [hash, uploaderAddr, filePrice, exists] = await fileMarketplace.getFile(
     fileId
   );
@@ -211,7 +211,7 @@ async function main() {
   // ============================================
   // 6. VERIFICAR SALDOS ANTES DA COMPRA
   // ============================================
-  console.log("💰 6. Verificando saldos antes da compra...");
+  console.log("6. Verificando saldos antes da compra...");
   const uploaderBalanceBefore = await ethers.provider.getBalance(
     uploader.address
   );
@@ -222,7 +222,7 @@ async function main() {
   // ============================================
   // 7. BUYER COMPRA O ARQUIVO
   // ============================================
-  console.log("🛒 7. Buyer comprando arquivo...");
+  console.log("7. Buyer comprando arquivo...");
   const purchaseStartBalance = await ethers.provider.getBalance(buyer.address);
   const purchaseTx = await fileMarketplace
     .connect(buyer)
@@ -235,7 +235,7 @@ async function main() {
   const purchaseGasCost = purchaseStartBalance - purchaseEndBalance - price;
 
   console.log(
-    `   ✅ Compra realizada! Gas usado: ${purchaseReceipt.gasUsed.toString()}`
+    `   Compra realizada! Gas usado: ${purchaseReceipt.gasUsed.toString()}`
   );
 
   const purchaseEvent = purchaseReceipt.logs.find((log) => {
@@ -276,7 +276,7 @@ async function main() {
   // ============================================
   // 8. VERIFICAR SALDOS APÓS A COMPRA
   // ============================================
-  console.log("💰 8. Verificando saldos após a compra...");
+  console.log("8. Verificando saldos apos a compra...");
   const uploaderBalanceAfter = await ethers.provider.getBalance(
     uploader.address
   );
@@ -292,7 +292,7 @@ async function main() {
   // ============================================
   // 9. VERIFICAR COMPRA REGISTRADA
   // ============================================
-  console.log("✅ 9. Verificando compra registrada...");
+  console.log("9. Verificando compra registrada...");
   const hasPurchased = await fileMarketplace.checkPurchase(
     fileId,
     buyer.address
@@ -312,7 +312,7 @@ async function main() {
   // ============================================
   // 10. DOWNLOAD DO ARQUIVO
   // ============================================
-  console.log("⬇️  10. Fazendo download do arquivo do IPFS...");
+  console.log("10. Fazendo download do arquivo do IPFS...");
   try {
     const chunks = [];
     for await (const chunk of ipfs.cat(ipfsHash)) {
@@ -330,7 +330,7 @@ async function main() {
     const downloadedFilePath = path.join(downloadsDir, downloadedFileName);
     fs.writeFileSync(downloadedFilePath, downloadedBuffer);
 
-    console.log(`   ✅ Arquivo baixado com sucesso!`);
+    console.log(`   Arquivo baixado com sucesso!`);
     console.log(`   Caminho: ${downloadedFilePath}`);
     console.log(`   Tamanho: ${downloadedBuffer.length} bytes`);
     console.log(`   Conteúdo original: ${testContent.substring(0, 50)}...`);
@@ -340,27 +340,27 @@ async function main() {
 
     // Verificar se o conteúdo é igual
     if (testContent === downloadedContent) {
-      console.log(`   ✅ Conteúdo verificado: Arquivo idêntico ao original!\n`);
+      console.log(`   Conteudo verificado: Arquivo identico ao original!\n`);
     } else {
-      console.log(`   ⚠️  Conteúdo diferente do original!\n`);
+      console.log(`   Conteudo diferente do original!\n`);
     }
   } catch (error) {
-    console.error(`   ❌ Erro ao baixar arquivo: ${error.message}\n`);
+    console.error(`   Erro ao baixar arquivo: ${error.message}\n`);
   }
 
   // ============================================
   // 11. RESUMO FINAL
   // ============================================
-  console.log("📊 === RESUMO FINAL ===\n");
-  console.log(`✅ Contrato: ${contractAddress}`);
-  console.log(`✅ File ID: ${fileId}`);
-  console.log(`✅ IPFS Hash: ${ipfsHash}`);
-  console.log(`✅ Uploader: ${uploader.address}`);
-  console.log(`✅ Buyer: ${buyer.address}`);
-  console.log(`✅ Preço: ${ethers.formatEther(price)} ETH`);
-  console.log(`✅ Compra realizada: ${hasPurchased}`);
+  console.log("=== RESUMO FINAL ===\n");
+  console.log(`Contrato: ${contractAddress}`);
+  console.log(`File ID: ${fileId}`);
+  console.log(`IPFS Hash: ${ipfsHash}`);
+  console.log(`Uploader: ${uploader.address}`);
+  console.log(`Buyer: ${buyer.address}`);
+  console.log(`Preco: ${ethers.formatEther(price)} ETH`);
+  console.log(`Compra realizada: ${hasPurchased}`);
   console.log(
-    `✅ Total de arquivos no marketplace: ${await fileMarketplace.getTotalFiles()}\n`
+    `Total de arquivos no marketplace: ${await fileMarketplace.getTotalFiles()}\n`
   );
 
   // ============================================
@@ -368,7 +368,7 @@ async function main() {
   // ============================================
   generateGasReport();
 
-  console.log("🎉 === TESTE COMPLETO FINALIZADO COM SUCESSO! ===\n");
+  console.log("=== TESTE COMPLETO FINALIZADO COM SUCESSO! ===\n");
 
   // Limpar arquivo de teste
   if (fs.existsSync(testFilePath)) {
@@ -381,11 +381,11 @@ async function main() {
  */
 function generateGasReport() {
   console.log("=".repeat(80));
-  console.log("💰 === RELATÓRIO DE CUSTOS DE GAS ===\n");
+  console.log("=== RELATORIO DE CUSTOS DE GAS ===\n");
   console.log("=".repeat(80) + "\n");
 
   // Tabela de transações
-  console.log("📋 TRANSAÇÕES REALIZADAS:\n");
+  console.log("TRANSACOES REALIZADAS:\n");
   console.log("-".repeat(100));
   console.log(
     "Tipo".padEnd(22) +
@@ -425,14 +425,14 @@ function generateGasReport() {
   console.log("-".repeat(100) + "\n");
 
   // Totais
-  console.log("📊 TOTAIS:\n");
+  console.log("TOTAIS:\n");
   console.log(`   Total de Gas Usado: ${gasReport.totalGasUsed.toString()}`);
   console.log(
     `   Custo Total (ETH): ${ethers.formatEther(gasReport.totalCostETH)}`
   );
 
   // Análise por tipo
-  console.log("\n📈 ANÁLISE POR TIPO DE TRANSAÇÃO:\n");
+  console.log("\nANALISE POR TIPO DE TRANSACAO:\n");
   const byType = {};
   for (const tx of gasReport.transactions) {
     if (!byType[tx.type]) {
@@ -462,10 +462,10 @@ function generateGasReport() {
   const totalCostUSD =
     parseFloat(ethers.formatEther(gasReport.totalCostETH)) * ethPriceUSD;
 
-  console.log("💵 ESTIMATIVA EM USD (ETH ≈ $2,000):\n");
+  console.log("ESTIMATIVA EM USD (ETH ≈ $2,000):\n");
   console.log(`   Custo Total: $${totalCostUSD.toFixed(2)}`);
   console.log(
-    "\n   💡 Nota: Preço do ETH é estimado. Em produção, consulte APIs"
+    "\n   Nota: Preco do ETH e estimado. Em producao, consulte APIs"
   );
   console.log("      como CoinGecko, CoinMarketCap ou similar.\n");
 
@@ -475,6 +475,6 @@ function generateGasReport() {
 main()
   .then(() => process.exit(0))
   .catch((error) => {
-    console.error("❌ Erro no teste:", error);
+    console.error("Erro no teste:", error);
     process.exit(1);
   });
